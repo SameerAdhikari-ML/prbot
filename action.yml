@@ -1,6 +1,6 @@
 name: 'PRBot - AI Code Reviewer'
 description: 'Automatically reviews pull requests using OpenAI and posts inline comments'
-author: 'PRBot Contributors'
+author: 'Sameer Adhikari'
 
 branding:
   icon: 'code'
