@@ -1,0 +1,50 @@
+diff --git a/src/auth.ts b/src/auth.ts
+index 8a7b51d..9c4f1b2 100644
+--- a/src/auth.ts
++++ b/src/auth.ts
+@@ -1,12 +1,18 @@
+ import { db } from './db'
+ 
+ export async function findUser(email: string) {
+-  return db.query(`select * from users where email = '${email}'`)
++  const rows = await db.query(`select * from users where email = '${email}'`)
++  return rows[0]
+ }
+ 
+ export async function notify(users: string[]) {
+-  sendEmail(users[0])
++  sendEmail(users[0].toLowerCase())
+ }
+ 
+ async function sendEmail(email: string) {
+   return Promise.resolve(email)
+ }
+@@ -20,6 +26,8 @@ export async function login(email: string) {
+   const user = await findUser(email)
++  auditLogin(user.id)
+   return user
+ }
+diff --git a/.prbot.yml b/.prbot.yml
+index 69d7a10..2c1a893 100644
+--- a/.prbot.yml
++++ b/.prbot.yml
+@@ -1,5 +1,7 @@
+ model: gpt-4o-mini
+ focus:
+   - bugs
++  - security
++  - performance
+ severity_threshold: warning
+diff --git a/tests/auth.test.ts b/tests/auth.test.ts
+index 61a2bb7..b66ce92 100644
+--- a/tests/auth.test.ts
++++ b/tests/auth.test.ts
+@@ -1,5 +1,8 @@
+ import { findUser } from '../src/auth'
+ 
+ test('finds a user', async () => {
+-  expect(await findUser('a@example.com')).toBeDefined()
++  const user = await findUser('a@example.com')
++  expect(user).toBeDefined()
++  expect(user.email).toBe('a@example.com')
+ })

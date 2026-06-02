@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "file": "src/auth.ts",
+      "line": 4,
+      "severity": "error",
+      "category": "security",
+      "message": "Interpolating email directly into SQL allows crafted input to change the query.",
+      "suggestion": "const rows = await db.query('select * from users where email = ?', [email])"
+    },
+    {
+      "file": "src/auth.ts",
+      "line": 9,
+      "severity": "warning",
+      "category": "bugs",
+      "message": "users[0] can be undefined when the array is empty, causing a runtime exception.",
+      "suggestion": "if (users.length > 0) {\n  sendEmail(users[0].toLowerCase())\n}"
+    },
+    {
+      "file": "tests/auth.test.ts",
+      "line": 6,
+      "severity": "info",
+      "category": "tests",
+      "message": "The assertion could also cover the no-match case to document lookup behavior."
+    }
+  ],
+  "summary": "The PR adds useful coverage but introduces a SQL injection risk and an unchecked array access."
+}

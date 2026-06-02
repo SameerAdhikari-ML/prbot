@@ -1,0 +1,92 @@
+name: 'PRBot - AI Code Reviewer'
+description: 'Automatically reviews pull requests using OpenAI and posts inline comments'
+author: 'PRBot Contributors'
+
+branding:
+  icon: 'code'
+  color: 'purple'
+
+inputs:
+  openai_api_key:
+    description: 'OpenAI API key (store as a secret)'
+    required: true
+
+  model:
+    description: 'OpenAI model to use for review'
+    default: 'gpt-4o-mini'
+    required: false
+
+  focus:
+    description: >
+      Comma-separated list of review focus areas.
+      Options: bugs, security, performance, style, documentation, tests
+    default: 'bugs,security,performance'
+    required: false
+
+  exclude_patterns:
+    description: >
+      Comma-separated glob patterns to exclude from review.
+      Supports micromatch syntax.
+    default: '**/*.lock,**/*.min.js,**/dist/**,**/*.generated.*,**/node_modules/**,**/*.snap'
+    required: false
+
+  severity_threshold:
+    description: >
+      Minimum severity level to post as a comment.
+      Options: info, warning, error
+    default: 'warning'
+    required: false
+
+  max_files:
+    description: 'Maximum number of changed files to review. Skips the review if exceeded.'
+    default: '30'
+    required: false
+
+  max_tokens_per_chunk:
+    description: 'Maximum tokens per OpenAI request chunk'
+    default: '3500'
+    required: false
+
+  post_summary:
+    description: 'Whether to post a summary comment on the PR'
+    default: 'true'
+    required: false
+
+  auto_approve:
+    description: 'Automatically approve the PR if no issues are found above the threshold'
+    default: 'false'
+    required: false
+
+  auto_request_changes:
+    description: 'Automatically request changes if any error-severity issues are found'
+    default: 'false'
+    required: false
+
+  language_hints:
+    description: >
+      Comma-separated language hints to improve review quality (e.g. "typescript,react,postgres").
+      PRBot detects language from file extensions automatically; this adds extra context.
+    default: ''
+    required: false
+
+  custom_instructions:
+    description: 'Additional instructions appended to the system prompt (e.g. "We use tabs not spaces")'
+    default: ''
+    required: false
+
+  github_token:
+    description: 'GitHub token for posting comments. Defaults to the built-in GITHUB_TOKEN.'
+    default: ${{ github.token }}
+    required: false
+
+outputs:
+  issues_found:
+    description: 'Total number of issues found across all reviewed files'
+  files_reviewed:
+    description: 'Number of files reviewed'
+  review_url:
+    description: 'URL of the posted review'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

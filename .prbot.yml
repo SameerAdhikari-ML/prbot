@@ -1,0 +1,17 @@
+# PRBot reviews its own PRs. This config is used by the CI workflow.
+model: gpt-4o-mini
+focus:
+  - bugs
+  - security
+  - performance
+exclude_patterns:
+  - 'tests/fixtures/**'
+  - 'dist/**'
+severity_threshold: warning
+post_summary: true
+auto_approve: false
+auto_request_changes: false
+custom_instructions: |
+  This is a TypeScript GitHub Action codebase.
+  Pay special attention to proper error handling in async functions.
+  Flag any use of 'any' type.
