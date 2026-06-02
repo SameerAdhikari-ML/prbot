@@ -155,25 +155,6 @@ TypeScript, JavaScript, Python, Go, Rust, Java, Ruby, PHP, C#, C++, C, Swift, Ko
 
 ---
 
-## 📸 Example Review
-
-Inline comments are posted directly on the changed lines:
-
-````markdown
-🔴 **Error** (security)
-
-Interpolating `email` directly into SQL allows crafted input to change the query.
-
-Suggested fix:
-```
-const rows = await db.query('select * from users where email = ?', [email])
-```
-````
-
-The PR also gets a summary comment showing the full breakdown of issues by severity.
-
----
-
 ## 🤝 Contributing
 
 Contributions are welcome! Here's how to get started:
